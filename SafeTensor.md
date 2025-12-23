@@ -17,20 +17,12 @@ class SafeTensorSource(ABC):
     def close(self):
         pass
 
-    # ---- 可选能力（默认用 read + seek 退化实现）----
-
-    def read_range(self, offset: int, size: int) -> bytes:
+    def get_buffer(self, offset: int, size: int) -> bytes:
         """
         读取 [offset, offset + size)
         """
         self.seek(offset)
         return self.read(size)
-
-    def mmap_slice(self, offset: int, size: int):
-        """
-        zero-copy 能力（仅文件支持）
-        """
-        raise NotImplementedError
 ```
 
 ```python
@@ -57,7 +49,7 @@ class FileSourceAdapter(SafeTensorSource):
     def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
         return self._mmap.seek(offset, whence)
 
-    def mmap_slice(self, offset: int, size: int):
+    def get_buffer(self, offset: int, size: int):
         return memoryview(self._mmap)[offset:offset + size]
 
     def close(self):
@@ -140,11 +132,7 @@ class PySafeTensor:
         """
         加载整个 tensor
         """
-        try:
-            # 文件场景 zero-copy
-            return self.source.mmap_slice(self.offset, self.size)
-        except NotImplementedError:
-            return self.source.read_range(self.offset, self.size)
+        return self.source.get_buffer(self.offset, self.size)
 ```
 
 ### 对外统一入口：_fast_safe_open
