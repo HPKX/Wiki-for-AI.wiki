@@ -44,10 +44,18 @@ class FileSourceAdapter(SafeTensorSource):
         self._mmap = mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_COPY)
 
     def read(self, n: int) -> bytes:
-        return self.file.read(n)
+        # 从当前 mmap 位置读取 n 字节
+        current = self._mmap.tell()
+        end = current + n
+        # 防止越界（可选）
+        if end > len(self._mmap):
+            end = len(self._mmap)
+        data = self._mmap[current:end]
+        self._mmap.seek(end)  # 推进 mmap 的内部指针
+        return data
 
-    def seek(self, offset: int, whence: int = 0) -> int:
-        return self.file.seek(offset, whence)
+    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
+        return self._mmap.seek(offset, whence)
 
     def mmap_slice(self, offset: int, size: int):
         return memoryview(self._mmap)[offset:offset + size]
