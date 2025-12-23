@@ -122,6 +122,7 @@ class PySafeTensor:
 
     def __init__(self, info: dict, source: SafeTensorSource, base: int):
         self.source = source
+        self.info = info
         self.offset = base + info["data_offsets"][0]
         self.size = info["data_offsets"][1] - info["data_offsets"][0]
 
