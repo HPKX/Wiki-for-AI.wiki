@@ -112,6 +112,23 @@ def read_metadata(source: SafeTensorSource):
 
 ### 策略层：PySafeTensor（逐 tensor）
 ```python
+def parse_tensor_layout(info: dict):
+    """
+    从 tensor info 中解析 (offset, size)
+    兼容多种 safetensors header 形态
+    """
+    if "data_offsets" in info:
+        start, end = info["data_offsets"]
+        return start, end - start
+
+    if "offset" in info and "nbytes" in info:
+        return info["offset"], info["nbytes"]
+
+    if "data_offset" in info and "data_length" in info:
+        return info["data_offset"], info["data_length"]
+
+    raise KeyError("Cannot determine tensor data layout")
+
 class PySafeTensor:
     """
     表示 safetensors 文件中的一个完整 tensor
@@ -120,8 +137,7 @@ class PySafeTensor:
 
     def __init__(self, info: dict, source: SafeTensorSource, base: int):
         self.source = source
-        self.offset = base + info["data_offsets"][0]
-        self.size = info["data_offsets"][1] - info["data_offsets"][0]
+        self.offset, self.size = parse_tensor_layout(info)
 
     def load(self):
         """
