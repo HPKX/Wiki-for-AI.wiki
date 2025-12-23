@@ -53,7 +53,6 @@ class FileSourceAdapter(SafeTensorSource):
         return memoryview(self._mmap)[offset:offset + size]
 
     def close(self):
-        self._mmap.close()
         self.file.close()
 ```
 
