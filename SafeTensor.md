@@ -1,4 +1,4 @@
-### SafeTensorSource UML 类图
+### SafeTensorSource 类图
 ```mermaid
 classDiagram
     class SafeTensorSource {
