@@ -1,72 +1,66 @@
 ### SafeTensorSource UML 类图
-+-------------------------------------+
-|   <<Abstract>>                      |
-|   SafeTensorSource                  |
-+-------------------------------------+
-| + read(n: int) -> bytes             |
-| + seek(offset: int, whence: int) -> int |
-| + close() -> None                   |
-| # mmap_slice(offset: int, size: int) -> memoryview |
-|     {abstract; raises NotImplementedError} |
-+-------------------------------------+
-                   ▲
-                   |
-         ┌─────────┴──────────┐
-         |                    |
-+---------------------+   +----------------------+
-| FileSourceAdapter   |   | IOSourceAdapter      |
-+---------------------+   +----------------------+
-| - file: file        |   | - file: IOBase       |
-| - _mmap: mmap.mmap  |   |                      |
-+---------------------+   +----------------------+
-| + __init__(path: str)|  | + __init__(fileobj)  |
-| + read(n: int) -> bytes| | + read(n: int) -> bytes|
-| + seek(...) -> int     | | + seek(...) -> int   |
-| + mmap_slice(...) -> memoryview ★ | |                  |
-| + close()              | | + close() [pass]     |
-| + __enter__(), __exit__()       |
-+---------------------+   +----------------------+
-         ▲                          ▲
-         │                          │
-         └───────────┬──────────────┘
-                     │
-            +------------------+
-            | create_source(obj) -> SafeTensorSource |
-            +------------------+
-                     │
-                     ▼
-        +---------------------------+
-        | read_metadata(source: SafeTensorSource)  |
-        | -> (base: int, tensors: dict, metadata: dict) |
-        +---------------------------+
-                     │
-                     ▼
-        +---------------------------------+
-        | PySafeTensor                      |
-        +---------------------------------+
-        | - source: SafeTensorSource        |
-        | - info: dict                      |
-        | - offset: int, size: int          |
-        +---------------------------------+
-        | + __init__(info, source, base)    |
-        | + load() -> memoryview or bytes ★ |
-        |     {uses mmap_slice if available}|
-        +---------------------------------+
-                     ▲
-                     │
-        +---------------------------+
-        | _fast_safe_open           |
-        +---------------------------+
-        | - source: SafeTensorSource|
-        | - tensor_descs: dict      |
-        | - tensors: OrderedDict[str, PySafeTensor] |
-        +---------------------------+
-        | + __init__(ckpt, ...)     |
-        | + __enter__(), __exit__() |
-        | + metadata() -> dict      |
-        | + keys() -> List[str]     |
-        | + get_tensor(name) -> PySafeTensor |
-        +---------------------------+
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class SafeTensorSource {
+  + read(n: int): bytes
+  + seek(offset: int, whence: int): int
+  + close(): None
+  # {abstract} mmap_slice(offset: int, size: int): memoryview
+}
+
+class FileSourceAdapter {
+  - file: file
+  - _mmap: mmap.mmap
+  + __init__(path: str)
+  + read(n: int): bytes
+  + seek(...)
+  + mmap_slice(...): memoryview
+  + close()
+}
+
+class IOSourceAdapter {
+  - file: IOBase
+  + __init__(fileobj)
+  + read(n: int): bytes
+  + seek(...)
+  + close() [pass]
+}
+
+class PySafeTensor {
+  - source: SafeTensorSource
+  - info: dict
+  - offset: int
+  - size: int
+  + __init__(info, source, base)
+  + load(): memoryview or bytes
+}
+
+class _fast_safe_open {
+  - source: SafeTensorSource
+  - tensors: OrderedDict[str, PySafeTensor]
+  + __init__(ckpt, ...)
+  + metadata(): dict
+  + get_tensor(name): PySafeTensor
+}
+
+SafeTensorSource <|-- FileSourceAdapter
+SafeTensorSource <|-- IOSourceAdapter
+
+FileSourceAdapter --> "1" PySafeTensor : uses
+IOSourceAdapter --> "1" PySafeTensor : uses
+
+_fast_safe_open --> "1" SafeTensorSource : owns
+_fast_safe_open --> "0..*" PySafeTensor : aggregates
+
+note right of SafeTensorSource::mmap_slice
+  Optional capability;\nraises NotImplementedError by default
+end note
+
+note right of PySafeTensor::load
+  Strategy:\ntry mmap_slice() → fallback read()
+end note
+@enduml
 
 ### 核心抽象：SafeTensorSource（能力协议）
 ```python
