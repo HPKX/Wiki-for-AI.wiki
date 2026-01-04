@@ -140,11 +140,3 @@ tensor::TensorPtr Common::StubNodeToTensor(const ValuePtr &v) {
 
 ---
 
-## 待办事项
-
-| 任务 | 状态 | 说明 |
-|------|------|------|
-| 添加异步函数 | 待处理 | 在 tensor_index_py.cc 中添加 TensorGetItemBoolAsync |
-| 添加头文件 | 待处理 | 添加 tensor_utils.h, pynative_utils.h, forward_task.h |
-| 修改入口点 | 待处理 | 更新 tensor_py_reg.cc 中的 TensorPython_GetItem |
-
