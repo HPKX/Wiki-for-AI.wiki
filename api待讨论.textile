@@ -1,3 +1,4 @@
+待讨论的api列表
 ops.multinomial_with_replacement(x, seed, offset, numsamples, replacement=False)
 ops.gather_nd(input_x, indices)
 ops.inplace_add(x, v, indices)
@@ -99,4 +100,6 @@ nn.natural_exp_decay_lr(learning_rate, decay_rate, total_step, step_per_epoch, d
 nn.piecewise_constant_lr(milestone, learning_rates)
 nn.polynomial_decay_lr(learning_rate, end_learning_rate, total_step, step_per_epoch, decay_epoch, power, update_decay_epoch=False)
 nn.warmup_lr(learning_rate, total_step, step_per_epoch, warmup_epoch)
+
+mindformer使用的api
 
