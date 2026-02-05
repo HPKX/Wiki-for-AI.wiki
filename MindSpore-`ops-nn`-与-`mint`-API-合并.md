@@ -12,11 +12,12 @@
 - **切换方式**：两者 **互斥安装**（卸载一个再装另一个）
 
 #### 源码目录布局（落地形态）
-- **新 API 源码树**：`mindspore/python/mindspore/`
+- **新 API 源码路径**：`mindspore/python/mindspore/`
   - 在此完成 `ops/nn/mint` 合并；`mindspore.mint` 仅保留 **对 `mindspore.ops` 的别名/引用层**。
   - 跟随旧分支代码演进
-- **旧 API 源码树**：`mindspore/python/deprecated/mindspore/`
+- **旧 API 源码路径**：`mindspore/python/deprecated/mindspore/`
   - **维护策略**：继续演进。
+  - **日落策略**：待后续看新api能力决策？
 
 #### 构建 / 打包设计（How）
 - **构建变体**：`MS_API_VARIANT=legacy|newapi`
