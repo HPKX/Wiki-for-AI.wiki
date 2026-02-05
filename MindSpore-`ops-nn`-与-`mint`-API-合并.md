@@ -10,6 +10,8 @@
 #### 用户使用方式（对外口径）
 - **旧 API（默认）**：`pip install mindspore`
 - **新 API**：`pip install mindspore-new-api`
+![计划](https://github.com/user-attachments/assets/5e089e65-3049-4b19-8749-ed3f0d9d703b)
+
 - **切换方式**：两者 **互斥安装**（卸载一个再装另一个）
 
 #### 源码目录布局（落地形态）
