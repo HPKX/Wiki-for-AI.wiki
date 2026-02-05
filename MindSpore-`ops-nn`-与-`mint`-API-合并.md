@@ -20,19 +20,6 @@
   - **维护策略**：继续演进。
   - **日落策略**：待后续看新api能力决策？
 
-#### 构建 / 打包设计（How）
-- **构建变体**：`MS_API_VARIANT=legacy|newapi`
-  - `legacy`：打 `python/deprecated/mindspore` → 发行名 `mindspore`
-  - `newapi`：打 `python/mindspore` → 发行名 `mindspore-new-api`
-- **打包落点**：`cmake/package.cmake` / `cmake/package_script.cmake` 按 `MS_API_VARIANT` 选择 Python 源码树并产出对应 wheel。
-
-#### 必须项：互斥保护（避免“同时安装导致覆盖”的不确定性）
-- 两个 wheel 在 `mindspore` 初始化最早期检测互斥；若同时安装则 **直接报错并提示卸载指引**。
-
-#### 风险与配套（提前讲清）
-- **源码/UT 默认指向新 API**：从源码导入会默认看到新 API，UT/样例/文档需同步或提供短期过渡策略。
-- **制品与生成文件**：legacy/newapi 两套 wheel 都要确保 `version.py`、`default_config.py`、`.commit_id` 等生成文件齐全；CI/发布链路需区分两个变体。
-
 ### 备选方案：分支承载合并 → 按版本一次性断代（不做双 wheel）
 - **分支承载合并**：拉 `feature/api-merge` 专门做 `ops/nn/mint` 合并与大规模改动；主干正常演进，分支定期同步主干以降低偏离与冲突。
 - **成熟准入**：接口清单闭环 + UT/关键模型冒烟通过 + 文档/样例同步完成；达标后进入断代窗口。
