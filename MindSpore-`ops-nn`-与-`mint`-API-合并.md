@@ -5,7 +5,7 @@
 - **可按需选择**：迁移期内支持用户在新旧 API 间按需切换，降低一次性断代的风险与迁移成本。
 
 ### 主方案：双发行名 / 双 wheel（安装即切换）
-**概述**：用两套发行名分别发布两份 wheel（`mindspore` / `mindspore-new-api`），两者均暴露同名顶层包 `mindspore`；用户通过安装包名完成新旧 API 的选择与切换。**用户调用ops,nn,mint无需修改代码**。
+**概述**：用两套发行名分别发布两份 wheel（`mindspore` / `mindspore-new-api`），两者均暴露同名顶层包 `mindspore`；用户通过安装包名完成新旧 API 的选择与切换。**用户调用ops,nn,mint，Tensor接口无需修改代码**。
 
 #### 用户使用方式（对外口径）
 - **旧 API（默认）**：`pip install mindspore`
