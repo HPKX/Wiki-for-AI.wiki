@@ -1,4 +1,4 @@
-## MindSpore `ops/nn` 与 `mint` API 合并
+
 
 ### 核心诉求
 - **用户侧不变**：无论选择新旧 API，用户代码导入路径（顶层包 `mindspore` 及 `mindspore.ops/nn/mint.xxx`）尽量保持不变。
