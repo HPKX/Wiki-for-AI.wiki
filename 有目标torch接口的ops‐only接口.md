@@ -1,3 +1,104 @@
+"ops.heaviside(input, values)",torch.heaviside
+"ops.logspace(start, end, steps, base=10, *, dtype=mstype.float32)",torch.logspace
+"ops.range(start, end, step, maxlen=1000000)","torch.range(start=0, end, step=1, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)"
+"ops.gamma(shape, alpha, beta, seed=None)",torch.distribution.gamma.Gamma
+"ops.laplace(shape, mean, lambda_param, seed=None)",torch.distribution.laplace.Laplace
+"ops.random_gamma(shape, alpha, seed=None)",torch.distribution.gamma.Gamma
+"ops.random_poisson(shape, rate, seed=None, dtype=mstype.float32)",torch.poisson
+"ops.standard_laplace(shape, seed=None)",torch.distribution.laplace.Laplace
+"ops.uniform(shape, minval, maxval, seed=None, dtype=mstype.float32)",torch.distribution.uniform.Uniform
+ops.argwhere(input),torch.argwhere
+ops.block_diag(*inputs),torch.block_diag
+"ops.channel_shuffle(x, groups)",torch.nn.modules.ChannelShuffle
+ops.column_stack(tensors),torch.column_stack
+ops.conj(input),torch.conj
+"ops.diagflat(input, offset=0)",torch.diagflat
+"ops.diagonal(input, offset=0, dim1=0, dim2=1)",torch.diagonal
+"ops.diagonal_scatter(input, src, offset=0, dim1=0, dim2=1)",torch.diagonal_scatter
+"ops.diag_embed(input, offset=0, dim1=-2, dim2=-1)",torch.diag_embed
+"ops.dsplit(input, indices_or_sections)",torch.dsplit
+ops.dstack(tensors),torch.dstack
+ops.fliplr(input),torch.fliplr
+ops.flipud(input),torch.flipud
+"ops.gather_d(x, dim, index)",torch.gather
+"ops.gather_elements(input, dim, index)",torch.gather
+"ops.hsplit(input, indices_or_sections)",torch.hsplit
+ops.hstack(tensors),torch.hstack
+ops.is_nonzero(input),torch.is_nonzero
+"ops.moveaxis(x, source, destination)","torch.moveaxis(input, source, destination)"
+"ops.movedim(x, source, destination)","torch.movedim(input, source, destination)"
+"ops.nanmean(input, axis=None, keepdims=False, *, dtype=None)","torch.nanmean(input, dim=None, keepdim=False, *, dtype=None, out=None)"
+"ops.nanmedian(input, axis=- 1, keepdims=False)","torch.nanmedian(input, dim=None, keepdim=False, *, out=None)"
+ops.numel(input),torch.numel
+ops.row_stack(tensors),torch.row_stack
+ops.vstack(inputs),"torch.vstack(tensors, *, out=None)"
+"ops.select_scatter(input, src, axis, index)","torch.select_scatter(input, src, dim, index)"
+"ops.swapdims(input, dim0, dim1)",torch.swapdims
+"ops.tensor_split(input, indices_or_sections, axis=0)",torch.tensor_split
+ops.view_as_real(input),torch.view_as_real
+"ops.vsplit(input, indices_or_sections)",torch.vsplit
+ops.vstack(inputs),"torch.vstack(tensors, *, out=None)"
+"ops.renorm(input, p, axis, maxnorm)","torch.renorm(input, p, dim, maxnorm, *, out=None)"
+ops.absolute(input),torch.absolute
+"ops.addcdiv(input, tensor1, tensor2, value=1)","torch.addcdiv(input, tensor1, tensor2, *, value=1, out=None)"
+"ops.addcmul(input, tensor1, tensor2, value=1)","torch.addcmul(input, tensor1, tensor2, *, value=1, out=None)"
+ops.angle(input),torch.angle
+ops.atleast_1d(inputs),torch.atleast_1d(*tensors)
+ops.atleast_2d(inputs),torch.atleast_2d(*tensors)
+ops.atleast_3d(inputs),torch.atleast_3d(*tensors)
+ops.i0(input),torch.i0
+ops.bessel_i0(x),torch.special.i0
+ops.bessel_i0e(x),torch.special.i0
+ops.bessel_i1(x),torch.special.i1
+ops.bessel_i1e(x),torch.special.i1e
+ops.bessel_j0(x),torch.special.bessel_j0
+ops.bessel_j1(x),torch.special.bessel_j1
+ops.bessel_y0(x),torch.special.bessel_y0
+ops.bessel_y1(x),torch.special.bessel_y1
+"ops.bitwise_left_shift(input, other)",torch.bitwise_left_shift
+"ops.bitwise_right_shift(input, other)",torch.bitwise_right_shift
+"ops.clip(input, min=None, max=None)",torch.clip
+"ops.combinations(input, r=2, with_replacement=False)",torch.combinations
+"ops.copysign(x, other)",torch.copysign
+"ops.cosine_similarity(x1, x2, dim=1, eps=1e-08)",torch.nn.functional.cosine_similarity
+"ops.cov(input, *, correction=1, fweights=None, aweights=None)",torch.cov
+ops.deg2rad(x),torch.deg2rad
+ops.digamma(input),torch.digamma
+"ops.fmax(input, other)",torch.fmax
+"ops.gcd(input, other)",torch.gcd
+"ops.hypot(input, other)",torch.hypot
+"ops.igamma(input, other)",torch.igamma
+"ops.igammac(input, other)",torch.igammac
+"ops.lcm(input, other)",torch.lcm
+"ops.ldexp(x, other)",torch.ldexp
+"ops.logit(input, eps=None)",torch.logit
+"ops.multiply(input, other)",torch.multiply
+"ops.mvlgamma(input, p)",torch.mvlgamma
+"ops.nextafter(input, other)",torch.nextafter
+"ops.polygamma(n, input)",torch.polygamma
+ops.positive(input),torch.positive
+ops.rad2deg(x),torch.rad2deg
+"ops.rot90(input, k, dims)","torch.rot90(input, k=1, dims=(0, 1))"
+ops.sgn(input),torch.sgn
+ops.signbit(input),torch.signbit
+"ops.subtract(input, other, *, alpha=1)",torch.substract
+ops.tanhshrink(input),torch.tanhshrink
+"ops.trapz(y, x=None, *, dx=1.0, dim=-1)","torch.trapezoid(y, x=None, *, dx=None, dim=-1)"
+"ops.tril_indices(row, col, offset=0, *, dtype=mstype.int64)",torch.tril_indices
+"ops.triu_indices(row, col, offset=0, *, dtype=mstype.int64)",torch.triu_indices
+"ops.true_divide(dividend, divisor)",torch.true_divide
+"ops.truncate_mod(x, y)","torch.fmod(input, other, *, out=None)"
+"ops.zeta(input, other)",torch.special.zeta
+"ops.aminmax(input, *, axis=0, keepdims=False)","torch.aminmax(input, *, dim=None, keepdim=False, out=None)"
+"ops.logcumsumexp(input, axis)","torch.logcumsumexp(input, dim, *, out=None)"
+"ops.bucketize(input, boundaries, *, right=False)",torch.bucketize
+"ops.ge(input, other)",torch.ge
+ops.isnan(input),torch.isnan
+ops.isposinf(input),torch.isposinf
+ops.isreal(input),torch.isreal
+ops.is_complex(input),torch.is_complex
+ops.is_floating_point(input),torch.is_floating_point
+ops.msort(input),torch.msort
 "ops.addr(x, vec1, vec2, *, beta=1, alpha=1)","torch.addr(input, vec1, vec2, *, beta=1, alpha=1, out=None)"
 ops.adjoint(x),torch.adjoint(input)
 "ops.cholesky(input_x, upper=False)","torch.cholesky(input, upper=False, *, out=None)"
@@ -54,8 +155,8 @@ ops.softsign(x),torch.nn.functional.softsign
 "ops.affine_grid(theta, size, align_corners=False)",torch.nn.functional.affine_grid
 "ops.pixel_unshuffle(input, downscale_factor)",torch.nn.functional.pixel_unshuffle
 "ops.upsample(input, size=None, scale_factor=None, mode='nearest', align_corners=None, recompute_scale_factor=None)",torch.nn.functional.upsample
-"nn.Conv1dTranspose(in_channels, out_channels, kernel_size, stride=1, pad_mode='same', padding=0, dilation=1, group=1, has_bias=False, weight_init=None, bias_init=None, dtype=mstype.float32)(x)","torch.nn.ConvTranspose1d(in_channels, out_channels, kernel_size, stride=1, padding=0, output_padding=0, groups=1, bias=True, dilation=1, padding_mode='zeros', device=None, dtype=None)(input��"
-"nn.Conv3dTranspose(in_channels, out_channels, kernel_size, stride=1, pad_mode='same', padding=0, dilation=1, group=1, output_padding=0, has_bias=False, weight_init=None, bias_init=None, data_format='NCDHW', dtype=mstype.float32)","torch.nn.ConvTranspose3d(in_channels, out_channels, kernel_size, stride=1, padding=0, output_padding=0, groups=1, bias=True, dilation=1, padding_mode='zeros', device=None, dtype=None)(input��"
+"nn.Conv1dTranspose(in_channels, out_channels, kernel_size, stride=1, pad_mode='same', padding=0, dilation=1, group=1, has_bias=False, weight_init=None, bias_init=None, dtype=mstype.float32)(x)","torch.nn.ConvTranspose1d(in_channels, out_channels, kernel_size, stride=1, padding=0, output_padding=0, groups=1, bias=True, dilation=1, padding_mode='zeros', device=None, dtype=None)(input）"
+"nn.Conv3dTranspose(in_channels, out_channels, kernel_size, stride=1, pad_mode='same', padding=0, dilation=1, group=1, output_padding=0, has_bias=False, weight_init=None, bias_init=None, data_format='NCDHW', dtype=mstype.float32)","torch.nn.ConvTranspose3d(in_channels, out_channels, kernel_size, stride=1, padding=0, output_padding=0, groups=1, bias=True, dilation=1, padding_mode='zeros', device=None, dtype=None)(input）"
 "nn.RNN(input_size, hidden_size, num_layers=1, nonlinearity='tanh', has_bias=True, batch_first=False, dropout=0.0, bidirectional=False,dtype=None)(x,hx,seq_length)","torch.nn.RNN(input_size, hidden_size, num_layers=1, nonlinearity='tanh', bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None)(input,hx)"
 "nn.RNNCell(input_size, hidden_size, has_bias=True, nonlinearity='tanh', dtype=mstype.float32)","torch.nn.RNNCell(input_size, hidden_size, bias=True, nonlinearity='tanh', device=None, dtype=None)"
 "nn.GRU(input_size, hidden_size, num_layers=1, has_bias=True, batch_first=False, dropout=0.0, bidirectional=False, dtype=None)(x,hx,seq_length)","torch.nn.GRU(input_size, hidden_size, num_layers=1, bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None)(input,h_0)"
