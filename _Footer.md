@@ -1,0 +1,1 @@
+https://gitcode.com/RyanWang1022/MindSpeedRun/blob/llm0121_gitcode/scripts/deepseek3_swap/8k_fp8_sbh_8p.sh
